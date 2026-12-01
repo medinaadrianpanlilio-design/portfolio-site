@@ -30,7 +30,7 @@ describe('ProjectsPage', () => {
       '/projects/magilas',
       '/projects/healthya-sat',
       '/projects/iahbrary',
-      '/projects/realearn',
+      '/projects/reposcope',
     ])
 
     expect(

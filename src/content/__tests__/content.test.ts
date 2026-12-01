@@ -23,16 +23,18 @@ describe('project content', () => {
       'Magilas Gym',
       'HealthyaSat',
       'Iahbrary',
-      'Realearn',
+      'RepoScope',
     ])
   })
 
-  it('presents Realearn honestly as in development', () => {
-    const realearn = getProject('realearn')
-    expect(realearn?.links).toEqual([])
-    expect(realearn?.summary).toMatch(/not built yet/)
-    expect(realearn?.note).toMatch(/concept/i)
-    expect(realearn?.caseStudy.screens[0].caption).toMatch(/concept/i)
+  it('presents RepoScope as live and still in development, with its real links', () => {
+    const repoScope = getProject('reposcope')
+    expect(repoScope?.links.map((link) => link.href)).toEqual([
+      'https://repo-scope-delta.vercel.app/',
+      'https://github.com/medinaadrianpanlilio-design/RepoScope',
+    ])
+    expect(repoScope?.note).toMatch(/in development/)
+    expect(getProject('realearn')).toBeUndefined()
   })
 
   it('featured projects have a tagline and a three-step flow', () => {

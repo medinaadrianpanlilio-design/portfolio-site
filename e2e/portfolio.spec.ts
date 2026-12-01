@@ -5,10 +5,27 @@ const linkedin =
   'https://www.linkedin.com/in/adrian-alexander-medina-022b8a433/'
 
 async function waitForImages(page: Page) {
+  // Lazy images off-screen (or in a hidden column) never start; load them all now.
+  await page.evaluate(() => {
+    for (const image of document.images) image.loading = 'eager'
+  })
   await page.waitForFunction(() =>
     Array.from(document.images).every(
       (image) => image.complete && image.naturalWidth > 0,
     ),
+  )
+}
+
+/** Scroll the project runway to card `index`: the active project tracks progress through it. */
+async function scrollToProject(page: Page, index: number, count: number) {
+  await page.evaluate(
+    ([i, n]) => {
+      const runway = document.querySelector<HTMLElement>('[aria-label="Selected projects"]')!
+      const top = runway.getBoundingClientRect().top + window.scrollY
+      const distance = runway.offsetHeight - window.innerHeight
+      window.scrollTo(0, top + (distance * i) / (n - 1))
+    },
+    [index, count],
   )
 }
 
@@ -94,7 +111,7 @@ test('desktop: professional work leads and the active project follows scroll', a
   ).toBeVisible()
 
   const cards = page.locator('main [data-project-slug] > a')
-  await expect(cards).toHaveCount(3)
+  await expect(cards).toHaveCount(4)
   expect(
     await cards.evaluateAll((nodes) =>
       nodes.map((node) => node.getAttribute('href')),
@@ -103,6 +120,7 @@ test('desktop: professional work leads and the active project follows scroll', a
     '/projects/magilas',
     '/projects/healthya-sat',
     '/projects/iahbrary',
+    '/projects/reposcope',
   ])
 
   await expect(page.getByText('Off the clock')).toBeVisible()
@@ -128,19 +146,13 @@ test('desktop: professional work leads and the active project follows scroll', a
     await expect(image).toHaveAttribute('alt', /.+/)
   }
 
-  await page.evaluate(() => window.scrollTo(0, 1000))
-  await expect(
-    page
-      .getByRole('complementary', { name: 'Current project' })
-      .getByRole('heading', { level: 2 }),
-  ).toHaveText('HEALTHYASAT')
-
-  await page.evaluate(() => window.scrollTo(0, 2000))
-  await expect(
-    page
-      .getByRole('complementary', { name: 'Current project' })
-      .getByRole('heading', { level: 2 }),
-  ).toHaveText('IAHBRARY')
+  const current = page
+    .getByRole('complementary', { name: 'Current project' })
+    .getByRole('heading', { level: 2 })
+  for (const [index, name] of ['HEALTHYASAT', 'IAHBRARY', 'REPOSCOPE'].entries()) {
+    await scrollToProject(page, index + 1, 4)
+    await expect(current).toHaveText(name)
+  }
 
   await page.screenshot({ path: 'artifacts/e2e-projects-desktop.png' })
 })
@@ -175,7 +187,7 @@ test('mobile: floating dock navigates between home, about, and projects without 
   ).toBeVisible()
   await expect(
     page.locator('main [data-project-slug] > a'),
-  ).toHaveCount(3)
+  ).toHaveCount(4)
   await expectNoHorizontalOverflow(page)
   await waitForImages(page)
   await page.screenshot({ path: 'artifacts/e2e-projects-mobile.png' })

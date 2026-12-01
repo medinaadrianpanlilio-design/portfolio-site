@@ -53,7 +53,7 @@ describe('ResumePage', () => {
       'Magilas Gym',
       'HealthyaSat',
       'Iahbrary',
-      'Realearn',
+      'RepoScope',
       'SkySprout',
     ])
 

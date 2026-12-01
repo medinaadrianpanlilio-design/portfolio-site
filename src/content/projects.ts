@@ -268,70 +268,76 @@ const skySprout: Project = {
   },
 }
 
-const realearn: Project = {
-  slug: 'realearn',
-  name: 'Realearn',
-  displayName: 'REALEARN',
-  subtitle: 'learn how real software works',
-  tagline: 'Follows one action’s data through a real system.',
-  flow: ['Input', 'Process', 'Output'],
+const repoScope: Project = {
+  slug: 'reposcope',
+  name: 'RepoScope',
+  displayName: 'REPOSCOPE',
+  subtitle: 'architecture maps for people and coding agents',
+  tagline: 'Turns a GitHub repository into an interactive architecture map.',
+  flow: ['Import', 'Analyze', 'Explore'],
   summary:
-    'A Windows desktop app in development: pick a real system, choose a feature, and follow its data from input, through processing, to output, with every step explained. The spec and architecture are written and fine-tuning of the local explanation model has started; the app is not built yet.',
+    'A web app that turns a JavaScript or TypeScript repository into an interactive dependency graph, and serves the same facts to coding agents through MCP. Static analysis decides every import, cycle and dependency; a local AI model only explains them. It is live, with the final polish phase in progress.',
   role: 'Solo developer',
-  focus: 'Static analysis, local LLMs, fine-tuning',
-  stack: ['Electron', 'TypeScript', 'tree-sitter', 'llama.cpp'],
+  focus: 'Static analysis, graph visualization, MCP',
+  stack: ['Next.js', 'TypeScript', 'Supabase', 'React Flow', 'MCP'],
   year: '2026',
-  client: 'In development',
+  client: 'Personal project',
   color: '#2f5f98',
   soft: '#dde7f3',
   image: {
-    src: '/images/realearn-trace-1600.webp',
-    srcSet: '/images/realearn-trace-800.webp 800w, /images/realearn-trace-1600.webp 1600w',
-    alt: 'Design concept of the Realearn trace viewer: highlighted server code, a plain-language explanation of the step, and a flow strip from phone to server to database to a friend’s phone.',
+    src: '/images/reposcope-home-1600.webp',
+    srcSet: '/images/reposcope-home-800.webp 800w, /images/reposcope-home-1600.webp 1600w',
+    alt: 'The RepoScope home page: “See how code connects”, a GitHub link field, and the dependency graph of pmndrs/zustand with src/vanilla.ts selected and the 27 files a change to it reaches.',
     mode: 'browser',
   },
-  links: [],
-  note: 'Realearn is in the design stage. The image is a concept of the trace viewer, not a screenshot.',
+  links: [
+    { label: 'Visit RepoScope', href: 'https://repo-scope-delta.vercel.app/' },
+    {
+      label: 'View the code',
+      href: 'https://github.com/medinaadrianpanlilio-design/RepoScope',
+    },
+  ],
+  note: 'RepoScope is live and still in development: the last of its nine build phases (polish) is in progress.',
   caseStudy: {
-    lead: 'A tool for learning how real software works by following one action’s data from where it enters to where it ends up.',
+    lead: 'A tool for understanding a codebase visually, and for giving coding agents the same map.',
     problem:
-      'Tutorials explain toy apps, and real codebases are too big to read from the top. I wanted to pick a feature of a real system, like sending a message, and watch its data move and change shape step by step, with each step explained and honest about how it is known.',
+      'Reading an unfamiliar repository file by file is slow, and coding agents explore it again at the start of every session. I wanted one knowledge base per repository: a graph people can explore and an MCP server agents can query, both built only from facts the code itself states.',
     built: [
-      'Spec, nine ADRs, and a 17-issue plan; parsing decides each trace step and the AI only explains it.',
-      'Python tooling for a JSONL dataset and GGUF model comparison; fine-tuning Qwen3.5 4B on Kaggle.',
+      'Static-analysis engine on the TypeScript Compiler API; matched TypeScript on 158,879 vscode imports.',
+      'Interactive dependency graph, change impact and insights, plus an MCP server for coding agents.',
     ],
     decisions: [
       {
         title: 'The analysis decides, the AI explains',
-        body: 'tree-sitter parsing, language servers, and fixed rules choose the steps of a trace. The model writes explanations and can only point at steps and lines that already exist, so it cannot invent architecture.',
+        body: 'The TypeScript Compiler API decides every file, import and cycle. A local model writes summaries and answers chat from those results, labels what it writes, and says when it can’t tell, so it never invents architecture.',
       },
       {
-        title: 'Every step shows its evidence',
-        body: 'Each step is labeled Observed, Sourced, or Inferred, and code that is not the system’s real code is badged Reconstructed, so a learner can tell real architecture from a plausible guess.',
+        title: 'Source code stays where it lives',
+        body: 'Raw source is never stored; it is fetched at the analyzed commit when a file is opened. Local folders upload analysis results only, and local AI runs on the visitor’s own PC, called straight from the browser.',
       },
       {
-        title: 'Local and free by default',
-        body: 'Everything runs on the user’s machine with a small local model through node-llama-cpp. Cloud keys are optional, and the app shows exactly what would be sent before anything leaves the machine.',
+        title: 'Re-analyze only what changed',
+        body: 'Each analysis keeps content hashes, so a push re-parses only changed files while resolution and cycles still run over everything. On zod, 19 of 521 files were parsed and the result matched a full analysis.',
       },
     ],
     improve: [
-      'Build the code engine first and check it against a hand-verified golden set of about 10 open-source repos.',
-      'Compare the fine-tuned model with the base model on the eval set before shipping it as the default.',
-      'Add the website and installed-program engines after the code engine is solid.',
+      'Finish the polish phase: the README, self-hosting and Local AI guides, and a demo video.',
+      'Finish the one-week trial in my own coding sessions and fix what it turns up.',
+      'Read more languages; it parses JavaScript and TypeScript only today.',
     ],
     screens: [
       {
-        src: '/images/realearn-trace-1600.webp',
-        srcSet: '/images/realearn-trace-800.webp 800w, /images/realearn-trace-1600.webp 1600w',
-        alt: 'Design concept of the Realearn trace viewer.',
+        src: '/images/reposcope-graph-1600.webp',
+        srcSet: '/images/reposcope-graph-800.webp 800w, /images/reposcope-graph-1600.webp 1600w',
+        alt: 'RepoScope’s architecture view of pmndrs/zustand, with src/vanilla.ts selected and the files that import it listed in the side panel.',
         caption:
-          'A design concept of the trace viewer, drawn from the spec. The app is not built yet.',
+          'The architecture view of pmndrs/zustand. vanilla.ts imports nothing, and 27 files depend on it, 17 directly.',
       },
     ],
   },
 }
 
-export const projects: Project[] = [magilas, healthyaSat, iahbrary, realearn]
+export const projects: Project[] = [magilas, healthyaSat, iahbrary, repoScope]
 export const featuredProjects: Project[] = [magilas, healthyaSat, iahbrary]
 export const hobbyProject: Project = skySprout
 export const allProjects: Project[] = [...projects, hobbyProject]

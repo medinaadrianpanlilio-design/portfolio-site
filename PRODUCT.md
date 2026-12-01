@@ -42,6 +42,8 @@ The site must be fast, readable on a phone, and visually specific without becomi
 - Magilas Gym: https://magilasgym.com/
 - HealthyaSat: https://healthyasat.fit/
 - Iahbrary code: https://github.com/medinaadrianpanlilio-design/iahbrary
+- RepoScope: https://repo-scope-delta.vercel.app/
+- RepoScope code: https://github.com/medinaadrianpanlilio-design/RepoScope
 - SkySprout: https://www.roblox.com/games/117628058304479
 - SkySprout code: https://github.com/medinaadrianpanlilio-design/skysprout-public
 - GitHub: https://github.com/medinaadrianpanlilio-design

@@ -25,6 +25,7 @@ Project accents:
 | Magilas Gym | `#a65a1e` | `#f0e1cf` |
 | HealthyaSat | `#5257d9` | `#e4e3f8` |
 | Iahbrary | `#1f7f6b` | `#dceee8` |
+| RepoScope | `#2f5f98` | `#dde7f3` |
 | SkySprout (hobby) | `#4c7a2a` | `#e5edd7` |
 
 The site accent and project accents are different roles. Project colors carry identity; the darker orange only marks navigation, focus, and actions.
@@ -109,7 +110,7 @@ The site accent and project accents are different roles. Project colors carry id
 ## Content rules
 
 - Landing order: positioning → profile → skills → stack → selected work → contact.
-- Project order is fixed: Magilas Gym → HealthyaSat → Iahbrary → SkySprout.
+- Project order is fixed: Magilas Gym → HealthyaSat → Iahbrary → RepoScope, then the SkySprout hobby strip.
 - The first three are professional work. SkySprout is a hobby card and a clearly labeled hobby page.
 - Use only approved screenshots and facts. The Magilas visual is the public landing page; the system described is behind the staff portal.
 - No invented metrics, testimonials, or client claims.

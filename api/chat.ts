@@ -38,8 +38,8 @@ export function fallbackReply(question: string) {
     return 'Adrian built the POS/admin side of Magilas Gym, a live gym management system. The work covers memberships, inventory, QR entry, income and expenses, and maintenance, with role-based access. The landing page is the public client site; the case study is at /projects/magilas.'
   }
 
-  if (/realearn|trace|tree-sitter|fine-tun|gguf|llama|qwen|desktop app|electron/.test(text)) {
-    return 'Realearn is a solo project in development: a local-only Windows desktop app (Electron, TypeScript, tree-sitter, node-llama-cpp) that follows one feature’s data through a real system, step by step, with evidence labels on every step. The analysis picks the steps and a local model only explains them. The spec and architecture are written and fine-tuning of Qwen3.5 4B has started; the app is not built yet. Case study: /projects/realearn.'
+  if (/repo ?scope|static analysis|dependenc|graph|mcp|codebase|llama|qwen|local ai/.test(text)) {
+    return 'RepoScope is Adrian’s solo web app: paste a GitHub link and it maps the repository’s imports into an interactive dependency graph, with change impact, insights and cycles. Coding agents get the same facts through an MCP server. Static analysis with the TypeScript Compiler API decides the facts; a local AI model only explains them. It is live and still in development. Live: https://repo-scope-delta.vercel.app/ · Code: https://github.com/medinaadrianpanlilio-design/RepoScope · Case study: /projects/reposcope.'
   }
 
   if (/backend|server|api|endpoint/.test(text)) {
@@ -67,10 +67,10 @@ export function fallbackReply(question: string) {
   }
 
   if (/shipped|built|project|work|strong|best|focus/.test(text)) {
-    return 'The professional work is Magilas Gym (POS/admin), HealthyaSat (backend/API), and Iahbrary (solo mobile). Realearn, a local-AI desktop app for learning how real software works, is in development. SkySprout is a Roblox hobby with public source. Start at /projects; each case study covers the role, problem, built work, decisions, and improvements.'
+    return 'The professional work is Magilas Gym (POS/admin), HealthyaSat (backend/API), and Iahbrary (solo mobile). RepoScope, a live tool that maps codebases for people and coding agents, is in development. SkySprout is a Roblox hobby with public source. Start at /projects; each case study covers the role, problem, built work, decisions, and improvements.'
   }
 
-  return 'Ask me about Magilas Gym, HealthyaSat, Iahbrary, Realearn, SkySprout, Adrian’s stack, or what he is looking for. You can also email medinaadrianpanlilio@gmail.com or connect on LinkedIn: https://www.linkedin.com/in/adrian-alexander-medina-022b8a433/.'
+  return 'Ask me about Magilas Gym, HealthyaSat, Iahbrary, RepoScope, SkySprout, Adrian’s stack, or what he is looking for. You can also email medinaadrianpanlilio@gmail.com or connect on LinkedIn: https://www.linkedin.com/in/adrian-alexander-medina-022b8a433/.'
 }
 
 export function buildSystemPrompt() {
@@ -82,7 +82,7 @@ APPROVED FACTS
 - Magilas Gym (POS/admin developer): live gym management system covering memberships, inventory, QR entry, income/expenses, maintenance, and role-based access. The public landing page is the client site; the management system is behind the staff portal. Case study: /projects/magilas. Live: https://magilasgym.com/
 - HealthyaSat (backend/API developer): Taglish health-claim checker using claim extraction, DOH/WHO-informed classification, severity flagging, database insertion, and Docker. Case study: /projects/healthya-sat. Live: https://healthyasat.fit/
 - Iahbrary (solo developer): Expo/TypeScript/Supabase reading tracker with timed sessions, library, reviews, highlights, stats, email-only auth, owner-only RLS, and an offline queue. Public sanitized code: https://github.com/medinaadrianpanlilio-design/iahbrary. Case study: /projects/iahbrary.
-- Realearn (solo developer, in development): local-only Windows desktop app (Electron, TypeScript, React, tree-sitter, node-llama-cpp) that lets you pick a real system, choose a feature, and follow its data from input through processing to output, with every step explained and labeled Observed, Sourced, or Inferred. Parsing and call graphs decide the steps; the AI only explains them. Status: spec, nine architecture decision records, and a 17-issue plan are written, and fine-tuning of Qwen3.5 4B on Kaggle T4 GPUs has started. The app is not built yet and there is no public link. Case study: /projects/realearn.
+- RepoScope (solo developer, live and in development): Next.js, TypeScript, Supabase, React Flow web app that turns a JavaScript or TypeScript GitHub repository into an interactive architecture graph (layered, force, folder and 3D views), with a file explorer, dependency inspector, insights, cycles and change impact. An MCP server with six tools gives coding agents the same facts, a CLI syncs local folders without uploading source, and GitHub webhooks re-analyze only changed files. Static analysis with the TypeScript Compiler API decides the facts; a local model (Qwen3.5-4B on llama.cpp, running on the visitor’s own PC) only explains them. Raw source is never stored. Measured: 0 disagreements with TypeScript’s own resolver across 158,879 imports in microsoft/vscode. Status: eight of nine build phases are done; polish is in progress. Live: https://repo-scope-delta.vercel.app/. Code: https://github.com/medinaadrianpanlilio-design/RepoScope. Case study: /projects/reposcope.
 - SkySprout (solo hobby): Roblox growing simulator with server-authoritative growth, offline earnings, a 44-minute weather cycle, and persistence. Live: https://www.roblox.com/games/117628058304479. Public source: https://github.com/medinaadrianpanlilio-design/skysprout-public. Case study: /projects/skysprout.
 - Contact: medinaadrianpanlilio@gmail.com, https://www.linkedin.com/in/adrian-alexander-medina-022b8a433/, https://github.com/medinaadrianpanlilio-design.
 
